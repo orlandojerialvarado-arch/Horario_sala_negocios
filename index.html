@@ -36,12 +36,8 @@
       padding: 16px 20px;
     }
 
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1240px; margin: 0 auto; }
 
-    /* Cabecera Oscura con Acento Dorado */
     .header {
       background: var(--dark-bg);
       color: #ffffff;
@@ -55,11 +51,7 @@
       flex-wrap: wrap;
     }
 
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .header-left { display: flex; align-items: center; gap: 14px; }
 
     .room-icon {
       width: 42px;
@@ -148,7 +140,6 @@
 
     .btn-amber:hover { background: var(--amber-hover); }
 
-    /* Logo ON Esquina Superior Derecha */
     .brand-on {
       display: flex;
       align-items: center;
@@ -185,25 +176,10 @@
       background: #00a8e8;
     }
 
-    .brand-on-label {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.1;
-    }
+    .brand-on-label { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-on-label strong { font-size: 0.82rem; letter-spacing: 0.04em; color: #ffffff; }
+    .brand-on-label span { font-size: 0.65rem; color: #94a3b8; text-transform: uppercase; }
 
-    .brand-on-label strong {
-      font-size: 0.82rem;
-      letter-spacing: 0.04em;
-      color: #ffffff;
-    }
-
-    .brand-on-label span {
-      font-size: 0.65rem;
-      color: #94a3b8;
-      text-transform: uppercase;
-    }
-
-    /* Barra Secundaria Compacta */
     .subbar {
       background: var(--surface);
       border-left: 1px solid var(--border);
@@ -217,12 +193,7 @@
       flex-wrap: wrap;
     }
 
-    .nav-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .nav-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .btn-nav {
       background: #f8fafc;
@@ -236,14 +207,8 @@
       transition: all 0.15s;
     }
 
-    .btn-nav:hover:not(:disabled) {
-      background: #e2e8f0;
-    }
-
-    .btn-nav:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
+    .btn-nav:hover:not(:disabled) { background: #e2e8f0; }
+    .btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .pill {
       font-size: 0.75rem;
@@ -261,28 +226,10 @@
     .pill-free { background: #ecfdf5; color: #047857; }
     .pill-busy { background: #eff6ff; color: #1d4ed8; }
 
-    .legend {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
+    .legend { display: flex; align-items: center; gap: 12px; font-size: 0.74rem; color: var(--text-muted); }
+    .legend-item { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
 
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 3px;
-      display: inline-block;
-    }
-
-    /* Tabla Compacta */
     .table-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -292,12 +239,7 @@
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 880px;
-      table-layout: fixed;
-    }
+    table { width: 100%; border-collapse: collapse; min-width: 880px; table-layout: fixed; }
 
     thead th {
       background: var(--dark-bg);
@@ -308,40 +250,12 @@
       font-size: 0.8rem;
     }
 
-    thead th:first-child {
-      width: 112px;
-      font-size: 0.74rem;
-      letter-spacing: 0.06em;
-      color: #cbd5e1;
-    }
-
+    thead th:first-child { width: 112px; font-size: 0.74rem; letter-spacing: 0.06em; color: #cbd5e1; }
     thead th:last-child { border-right: none; }
 
-    .th-day-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-weight: 700;
-      font-size: 0.84rem;
-    }
-
-    .badge-hoy {
-      background: var(--amber);
-      color: #0f172a;
-      font-size: 0.64rem;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 4px;
-    }
-
-    .th-date {
-      display: block;
-      font-size: 0.72rem;
-      color: #94a3b8;
-      font-weight: 400;
-      margin-top: 2px;
-    }
+    .th-day-row { display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 700; font-size: 0.84rem; }
+    .badge-hoy { background: var(--amber); color: #0f172a; font-size: 0.64rem; font-weight: 800; padding: 1px 6px; border-radius: 4px; }
+    .th-date { display: block; font-size: 0.72rem; color: #94a3b8; font-weight: 400; margin-top: 2px; }
 
     tbody td {
       border-bottom: 1px solid var(--border);
@@ -354,29 +268,10 @@
     tbody td:last-child { border-right: none; }
     tbody tr:last-child td { border-bottom: none; }
 
-    .time-cell {
-      text-align: center;
-      font-size: 0.77rem;
-      font-weight: 600;
-      color: #334155;
-      background: #f8fafc;
-    }
+    .time-cell { text-align: center; font-size: 0.77rem; font-weight: 600; color: #334155; background: #f8fafc; }
+    .time-cell.now-hour { background: var(--dark-bg); color: var(--amber); font-weight: 800; }
+    .now-tag { display: block; font-size: 0.6rem; letter-spacing: 0.05em; color: #fde68a; margin-top: 1px; }
 
-    .time-cell.now-hour {
-      background: var(--dark-bg);
-      color: var(--amber);
-      font-weight: 800;
-    }
-
-    .now-tag {
-      display: block;
-      font-size: 0.6rem;
-      letter-spacing: 0.05em;
-      color: #fde68a;
-      margin-top: 1px;
-    }
-
-    /* Celdas BREAK Estilo Original */
     .break-cell {
       background: var(--amber-soft);
       border: 1px solid var(--amber-border);
@@ -392,7 +287,6 @@
       letter-spacing: 0.08em;
     }
 
-    /* Celda Libre */
     .slot-free {
       cursor: pointer;
       text-align: center;
@@ -402,17 +296,9 @@
       transition: background 0.12s ease;
     }
 
-    .slot-free:hover {
-      background: #fffbeb;
-      color: #b45309;
-    }
+    .slot-free:hover { background: #fffbeb; color: #b45309; }
+    .slot-readonly { background: #f8fafc; cursor: default; }
 
-    .slot-readonly {
-      background: #f8fafc;
-      cursor: default;
-    }
-
-    /* Tarjeta Reserva Compacta */
     .booking-card {
       background: var(--booked-bg);
       border-left: 3.5px solid var(--booked-border);
@@ -448,15 +334,8 @@
       margin-top: 1px;
     }
 
-    /* Pie */
-    .footer-info {
-      text-align: center;
-      font-size: 0.73rem;
-      color: var(--text-muted);
-      margin-top: 10px;
-    }
+    .footer-info { text-align: center; font-size: 0.75rem; color: var(--text-muted); margin-top: 10px; }
 
-    /* Modales */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -480,20 +359,9 @@
       border-top: 4px solid var(--amber);
     }
 
-    .modal h2 {
-      font-size: 1.08rem;
-      color: var(--dark-bg);
-      margin-bottom: 14px;
-    }
-
+    .modal h2 { font-size: 1.08rem; color: var(--dark-bg); margin-bottom: 14px; }
     .form-group { margin-bottom: 11px; }
-    .form-group label {
-      display: block;
-      font-size: 0.79rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-      color: #334155;
-    }
+    .form-group label { display: block; font-size: 0.79rem; font-weight: 700; margin-bottom: 4px; color: #334155; }
 
     .form-group input, .form-group select {
       width: 100%;
@@ -510,18 +378,8 @@
       box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
     }
 
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 16px;
-    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 
     .btn-danger {
       background: var(--danger);
@@ -548,7 +406,6 @@
 </head>
 <body>
   <div class="container">
-    <!-- Cabecera Oscura + Dorado + Logo ON a la derecha -->
     <header class="header">
       <div class="header-left">
         <div class="room-icon">📅</div>
@@ -574,7 +431,6 @@
       </div>
     </header>
 
-    <!-- Barra Secundaria Compacta -->
     <div class="subbar">
       <div class="nav-controls">
         <button class="btn-nav" id="btnPrevWeek">◀ Anterior</button>
@@ -592,7 +448,6 @@
       </div>
     </div>
 
-    <!-- Grilla Compacta -->
     <div class="table-card">
       <table>
         <thead>
@@ -604,12 +459,9 @@
       </table>
     </div>
 
-    <p class="footer-info" id="syncStatus">
-      Haz clic en cualquier bloque libre para reservar &bull; Horario: 08:00 a 18:00 hrs (24h) &bull; Conectado en tiempo real
-    </p>
+    <p class="footer-info" id="syncStatus">Iniciando conexión...</p>
   </div>
 
-  <!-- Modal Nueva Reserva -->
   <div class="modal-backdrop" id="createModal">
     <div class="modal">
       <h2>Nueva Reserva de Sala</h2>
@@ -653,7 +505,6 @@
     </div>
   </div>
 
-  <!-- Modal Detalle / Eliminar -->
   <div class="modal-backdrop" id="detailModal">
     <div class="modal">
       <h2>Detalle de la Reserva</h2>
@@ -666,19 +517,22 @@
   </div>
 
   <script>
-    // =========================================================
-    // Credenciales conectadas a Supabase
-    // =========================================================
     const SUPABASE_URL = "https://qhewjnnexzzmjlsldcyn.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_hzdPilzUhylR5cQ4CUja3g_29IUBApz";
-    // =========================================================
 
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    let db = null;
+    try {
+      if (window.supabase && window.supabase.createClient) {
+        db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      }
+    } catch (err) {
+      console.error("Error inicializando Supabase:", err);
+    }
 
     const HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
     const DAY_NAMES = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"];
 
-    let weekOffset = 0; // 0 = actual, 1 = siguiente, < 0 = historial
+    let weekOffset = 0;
     let currentBookings = [];
     let selectedBookingId = null;
 
@@ -696,7 +550,11 @@
     }
 
     function formatSlashDate(d) {
-      return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`; }  function formatHour(h) { return `${String(h).padStart(2, "0")}:00`;
+      return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
+    }
+
+    function formatHour(h) {
+      return `${String(h).padStart(2, "0")}:00`;
     }
 
     function isEditableWeek() {
@@ -718,21 +576,35 @@
     }
 
     async function loadBookings() {
-      const days = getWeekDates();
-      const { data, error } = await db
-        .from("reservas_sala")
-        .select("*")
-        .gte("fecha", days[0].iso)
-        .lte("fecha", days[4].iso);
-
-      if (error) {
-        console.error(error);
-        document.getElementById("syncStatus").textContent = "⚠️ Error conectando con Supabase. Verifica tu Publishable Key.";
+      renderCalendar(); // Dibuja siempre la estructura primero
+      if (!db) {
+        document.getElementById("syncStatus").textContent = "⚠️ No se cargó la librería de Supabase. Revisa tu conexión a internet.";
         return;
       }
 
-      currentBookings = data || [];
-      renderCalendar();
+      const days = getWeekDates();
+      try {
+        const { data, error } = await db
+          .from("reservas_sala")
+          .select("*")
+          .gte("fecha", days[0].iso)
+          .lte("fecha", days[4].iso);
+
+        if (error) {
+          console.error("Supabase error:", error);
+          document.getElementById("syncStatus").textContent =
+            `⚠️ Error Supabase (${error.message}). Si persiste, usa la clave legacy 'anon' (eyJ...) en API Keys.`;
+          return;
+        }
+
+        currentBookings = data || [];
+        renderCalendar();
+        document.getElementById("syncStatus").textContent =
+          "Haz clic en cualquier bloque libre para reservar • Horario: 08:00 a 18:00 hrs (24h) • Sincronizado en tiempo real";
+      } catch (e) {
+        console.error("Fetch error:", e);
+        document.getElementById("syncStatus").textContent = `⚠️ Error de red conectando con Supabase: ${e.message}`;
+      }
     }
 
     function renderCalendar() {
@@ -743,7 +615,7 @@
       const editable = isEditableWeek();
 
       document.getElementById("weekRangeSubtitle").textContent =
-        `Semana del ${days[0].slash} al${days[4].slash}`;
+        `Semana del ${days[0].slash} al ${days[4].slash}`;
 
       const badge = document.getElementById("weekStatusBadge");
       if (weekOffset === 0) {
@@ -787,7 +659,8 @@
       headerRow.innerHTML = `<th>HORARIO</th>` + days.map(d => `
         <th>
           <div class="th-day-row">
-            <span>${d.name}</span>${d.iso === todayIso ? `<span class="badge-hoy">HOY</span>` : ""}
+            <span>${d.name}</span>
+            ${d.iso === todayIso ? `<span class="badge-hoy">HOY</span>` : ""}
           </div>
           <span class="th-date">${d.slash}</span>
         </th>
@@ -802,7 +675,8 @@
 
         let rowHtml = `
           <td class="time-cell ${isCurrentHour ? 'now-hour' : ''}">
-            ${formatHour(hour)} - ${formatHour(hour + 1)}${isCurrentHour ? `<span class="now-tag">EN CURSO</span>` : ""}
+            ${formatHour(hour)} - ${formatHour(hour + 1)}
+            ${isCurrentHour ? `<span class="now-tag">EN CURSO</span>` : ""}
           </td>
         `;
 
@@ -829,7 +703,7 @@
             `;
           } else if (editable) {
             rowHtml += `
-              <td class="slot-free" onclick="openCreateModal('${day.iso}',${hour})">
+              <td class="slot-free" onclick="openCreateModal('${day.iso}', ${hour})">
                 + Reservar
               </td>
             `;
@@ -852,7 +726,7 @@
       ).join("");
 
       document.getElementById("inputHoraInicio").innerHTML = HOURS.filter(h => h !== 13).map(h =>
-        `<option value="${h}" ${h === defaultHour ? "selected" : ""}>${formatHour(h)} -${formatHour(h + 1)}</option>`
+        `<option value="${h}" ${h === defaultHour ? "selected" : ""}>${formatHour(h)} - ${formatHour(h + 1)}</option>`
       ).join("");
 
       document.getElementById("inputDuracion").value = "1";
@@ -871,7 +745,7 @@
 
       document.getElementById("detailContent").innerHTML = `
         <p><strong>Fecha:</strong> ${booking.fecha}</p>
-        <p><strong>Horario:</strong> ${formatHour(booking.hora_inicio)} -${formatHour(booking.hora_inicio + 1)}</p>
+        <p><strong>Horario:</strong> ${formatHour(booking.hora_inicio)} - ${formatHour(booking.hora_inicio + 1)}</p>
         <p><strong>Líder:</strong> ${escapeHtml(booking.lider)}</p>
         <p><strong>Integrante(s):</strong> ${escapeHtml(booking.integrantes)}</p>
         <p><strong>Motivo:</strong> ${booking.motivo ? escapeHtml(booking.motivo) : "<em>Sin motivo especificado</em>"}</p>
@@ -883,7 +757,7 @@
 
     document.getElementById("bookingForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!isEditableWeek()) return;
+      if (!isEditableWeek() || !db) return;
 
       const fecha = document.getElementById("inputFecha").value;
       const horaInicio = parseInt(document.getElementById("inputHoraInicio").value, 10);
@@ -904,4 +778,70 @@
           return;
         }
         if (currentBookings.some(b => b.fecha === fecha && b.hora_inicio === h)) {
-          alert(`El bloque
+          alert(`El bloque de ${formatHour(h)} a ${formatHour(h + 1)} ya está ocupado.`);
+          return;
+        }
+        horasAReservar.push(h);
+      }
+
+      const btnSave = document.getElementById("btnSaveBooking");
+      btnSave.disabled = true;
+      btnSave.textContent = "Guardando...";
+
+      const rows = horasAReservar.map(h => ({ fecha, hora_inicio: h, lider, integrantes, motivo }));
+      const { error } = await db.from("reservas_sala").insert(rows);
+
+      btnSave.disabled = false;
+      btnSave.textContent = "Guardar Reserva";
+
+      if (error) {
+        alert(`No se pudo guardar: ${error.message}`);
+        console.error(error);
+      } else {
+        document.getElementById("createModal").classList.remove("open");
+      }
+      await loadBookings();
+    });
+
+    document.getElementById("btnDeleteBooking").addEventListener("click", async () => {
+      if (!selectedBookingId || !isEditableWeek() || !db) return;
+      if (!confirm("¿Eliminar este bloque de reserva?")) return;
+
+      const { error } = await db.from("reservas_sala").delete().eq("id", selectedBookingId);
+      if (error) {
+        alert(`No se pudo eliminar: ${error.message}`);
+        console.error(error);
+      } else {
+        document.getElementById("detailModal").classList.remove("open");
+        selectedBookingId = null;
+        await loadBookings();
+      }
+    });
+
+    document.getElementById("btnPrevWeek").addEventListener("click", () => { weekOffset--; loadBookings(); });
+    document.getElementById("btnCurrentWeek").addEventListener("click", () => { weekOffset = 0; loadBookings(); });
+    document.getElementById("btnNextWeek").addEventListener("click", () => { if (weekOffset < 1) { weekOffset++; loadBookings(); } });
+    document.getElementById("btnNewBooking").addEventListener("click", () => openCreateModal());
+    document.getElementById("btnCancelCreate").addEventListener("click", () => document.getElementById("createModal").classList.remove("open"));
+    document.getElementById("btnCloseDetail").addEventListener("click", () => document.getElementById("detailModal").classList.remove("open"));
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    if (db) {
+      db.channel("cambios-sala")
+        .on("postgres_changes", { event: "*", schema: "public", table: "reservas_sala" }, () => {
+          loadBookings();
+        })
+        .subscribe();
+    }
+
+    loadBookings();
+  </script>
+</body>
+</html>
