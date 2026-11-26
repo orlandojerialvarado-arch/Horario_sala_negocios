@@ -3,345 +3,460 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reserva Sala de Reuniones | ON Empresas</title>
+  <title>Reserva de Sala de Reuniones | ON Empresas</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --on-navy: #0a1f44;
-      --on-blue: #1546a0;
-      --on-cyan: #00a8e8;
-      --on-bg: #f4f6fa;
-      --on-card: #ffffff;
-      --on-border: #dce3ee;
-      --on-text: #182234;
-      --on-muted: #5f6f89;
-      --on-break-bg: #eef2f7;
-      --on-break-text: #64748b;
-      --on-booked-bg: #e8f1ff;
-      --on-booked-border: #2563eb;
-      --on-danger: #dc2626;
-      --on-success: #059669;
+      --dark-bg: #0f172a;
+      --dark-card: #1e293b;
+      --amber: #f59e0b;
+      --amber-hover: #d97706;
+      --amber-soft: #fef3c7;
+      --amber-border: #fde68a;
+      --page-bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --booked-bg: #eff6ff;
+      --booked-border: #2563eb;
+      --danger: #dc2626;
+      --success: #10b981;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--on-bg);
-      color: var(--on-text);
+      background-color: var(--page-bg);
+      color: var(--text-main);
       min-height: 100vh;
-      padding: 20px;
+      padding: 16px 20px;
     }
 
     .container {
-      max-width: 1280px;
+      max-width: 1240px;
       margin: 0 auto;
     }
 
+    /* Cabecera Oscura con Acento Dorado */
     .header {
-      background: linear-gradient(135deg, var(--on-navy) 0%, var(--on-blue) 100%);
-      color: #fff;
-      border-radius: 14px;
-      padding: 20px 26px;
+      background: var(--dark-bg);
+      color: #ffffff;
+      border-radius: 14px 14px 0 0;
+      border-bottom: 3px solid var(--amber);
+      padding: 16px 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      box-shadow: 0 8px 24px rgba(10, 31, 68, 0.14);
-      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
-    .header-left h1 {
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 4px;
-    }
-
-    .header-left p {
-      font-size: 0.88rem;
-      color: #cbd8f0;
-    }
-
-    .brand-logo {
+    .header-left {
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 8px 16px;
-      border-radius: 12px;
-      backdrop-filter: blur(6px);
+      gap: 14px;
     }
 
-    .brand-circle {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: #ffffff;
-      color: var(--on-navy);
-      font-weight: 800;
-      font-size: 1.05rem;
+    .room-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--amber);
       display: flex;
       align-items: center;
       justify-content: center;
-      letter-spacing: -0.04em;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
-      position: relative;
+      font-size: 1.25rem;
+      flex-shrink: 0;
     }
 
-    .brand-circle::after {
-      content: '';
-      position: absolute;
-      bottom: 6px;
-      right: 6px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--on-cyan);
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.1;
-    }
-
-    .brand-text span:first-child {
-      font-weight: 800;
-      font-size: 1rem;
-      letter-spacing: 0.04em;
-    }
-
-    .brand-text span:last-child {
-      font-size: 0.72rem;
-      color: #93c5fd;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .toolbar {
-      background: var(--on-card);
-      border: 1px solid var(--on-border);
-      border-radius: 12px;
-      padding: 14px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-    }
-
-    .week-nav {
+    .title-area .top-tags {
       display: flex;
       align-items: center;
       gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .tag-empresa {
+      background: var(--amber);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.68rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .tag-live {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #34d399;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tag-live::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+
+    .title-area h1 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .title-area .subtitle {
+      font-size: 0.8rem;
+      color: var(--amber);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
-    .btn {
-      border: 1px solid var(--on-border);
-      background: #fff;
-      color: var(--on-text);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
+    .btn-amber {
+      background: var(--amber);
+      color: #0f172a;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background 0.15s ease;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
 
-    .btn:hover:not(:disabled) {
-      background: #f1f5f9;
-      border-color: #cbd5e1;
+    .btn-amber:hover { background: var(--amber-hover); }
+
+    /* Logo ON Esquina Superior Derecha */
+    .brand-on {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--dark-card);
+      border: 1px solid #334155;
+      padding: 6px 13px;
+      border-radius: 10px;
     }
 
-    .btn:disabled {
-      opacity: 0.45;
+    .brand-on-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--dark-bg);
+      font-weight: 900;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-on-circle::after {
+      content: '';
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #00a8e8;
+    }
+
+    .brand-on-label {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-on-label strong {
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+    }
+
+    .brand-on-label span {
+      font-size: 0.65rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+    }
+
+    /* Barra Secundaria Compacta */
+    .subbar {
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-nav {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.4;
       cursor: not-allowed;
     }
 
-    .btn-primary {
-      background: var(--on-blue);
-      color: #fff;
-      border-color: var(--on-blue);
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--on-navy);
-      border-color: var(--on-navy);
-    }
-
-    .week-label {
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--on-navy);
-      padding: 0 8px;
-    }
-
-    .badge-status {
-      font-size: 0.78rem;
+    .pill {
+      font-size: 0.75rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
-    .badge-current { background: #dcfce7; color: #166534; }
-    .badge-next { background: #dbeafe; color: #1e40af; }
-    .badge-readonly { background: #fef3c7; color: #92400e; }
+    .pill-current { background: #dcfce7; color: #166534; }
+    .pill-next { background: #dbeafe; color: #1e40af; }
+    .pill-readonly { background: var(--amber-soft); color: #92400e; border: 1px solid var(--amber-border); }
+    .pill-free { background: #ecfdf5; color: #047857; }
+    .pill-busy { background: #eff6ff; color: #1d4ed8; }
 
-    .table-wrapper {
-      background: var(--on-card);
-      border: 1px solid var(--on-border);
-      border-radius: 14px;
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Tabla Compacta */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
       overflow-x: auto;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 920px;
+      min-width: 880px;
       table-layout: fixed;
     }
 
-    th {
-      background: #f8fafc;
-      border-bottom: 2px solid var(--on-border);
-      border-right: 1px solid var(--on-border);
-      padding: 12px 10px;
+    thead th {
+      background: var(--dark-bg);
+      color: #ffffff;
+      padding: 10px 8px;
       text-align: center;
-      font-size: 0.82rem;
-      color: var(--on-navy);
+      border-right: 1px solid #1e293b;
+      font-size: 0.8rem;
     }
 
-    th:first-child { width: 115px; }
-    th:last-child { border-right: none; }
+    thead th:first-child {
+      width: 112px;
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      color: #cbd5e1;
+    }
 
-    th .day-name {
-      display: block;
+    thead th:last-child { border-right: none; }
+
+    .th-day-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .badge-hoy {
+      background: var(--amber);
+      color: #0f172a;
+      font-size: 0.64rem;
       font-weight: 800;
-      font-size: 0.88rem;
-      text-transform: uppercase;
+      padding: 1px 6px;
+      border-radius: 4px;
     }
 
-    th .day-date {
+    .th-date {
       display: block;
-      font-weight: 500;
-      font-size: 0.78rem;
-      color: var(--on-muted);
+      font-size: 0.72rem;
+      color: #94a3b8;
+      font-weight: 400;
       margin-top: 2px;
     }
 
-    th.is-today {
-      background: #eff6ff;
-      border-bottom-color: var(--on-blue);
-    }
-
-    td {
-      border-bottom: 1px solid var(--on-border);
-      border-right: 1px solid var(--on-border);
-      height: 76px;
+    tbody td {
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      height: 52px;
+      padding: 4px 5px;
       vertical-align: middle;
-      padding: 6px;
-      transition: background 0.15s ease;
     }
 
-    td:last-child { border-right: none; }
-    tr:last-child td { border-bottom: none; }
+    tbody td:last-child { border-right: none; }
+    tbody tr:last-child td { border-bottom: none; }
 
     .time-cell {
       text-align: center;
-      font-weight: 700;
-      font-size: 0.82rem;
-      color: var(--on-navy);
-      background: #fafbfd;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: #334155;
+      background: #f8fafc;
     }
 
-    .break-row td {
-      background: var(--on-break-bg);
-      color: var(--on-break-text);
-      height: 46px;
-      text-align: center;
+    .time-cell.now-hour {
+      background: var(--dark-bg);
+      color: var(--amber);
       font-weight: 800;
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
     }
 
+    .now-tag {
+      display: block;
+      font-size: 0.6rem;
+      letter-spacing: 0.05em;
+      color: #fde68a;
+      margin-top: 1px;
+    }
+
+    /* Celdas BREAK Estilo Original */
+    .break-cell {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: 7px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      color: #92400e;
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+    }
+
+    /* Celda Libre */
     .slot-free {
       cursor: pointer;
       text-align: center;
       color: transparent;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 600;
+      transition: background 0.12s ease;
     }
 
     .slot-free:hover {
-      background: #f0f7ff;
-      color: var(--on-blue);
+      background: #fffbeb;
+      color: #b45309;
     }
 
     .slot-readonly {
+      background: #f8fafc;
       cursor: default;
-      background: #fafafa;
     }
 
+    /* Tarjeta Reserva Compacta */
     .booking-card {
-      background: var(--on-booked-bg);
-      border-left: 4px solid var(--on-booked-border);
-      border-radius: 7px;
-      padding: 6px 8px;
+      background: var(--booked-bg);
+      border-left: 3.5px solid var(--booked-border);
+      border-radius: 6px;
+      padding: 4px 7px;
       height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      position: relative;
-      text-align: left;
       cursor: pointer;
+      transition: background 0.12s;
     }
 
-    .booking-card:hover {
-      background: #dbeafe;
-    }
+    .booking-card:hover { background: #dbeafe; }
 
-    .booking-lider {
+    .b-lider {
       font-weight: 700;
-      font-size: 0.8rem;
-      color: var(--on-navy);
+      font-size: 0.75rem;
+      color: #0f172a;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      padding-right: 16px;
+      line-height: 1.2;
     }
 
-    .booking-integrantes {
-      font-size: 0.72rem;
-      color: #334155;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 2px;
-    }
-
-    .booking-motivo {
+    .b-integ {
       font-size: 0.68rem;
-      color: var(--on-blue);
-      font-style: italic;
+      color: #475569;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-top: 2px;
+      line-height: 1.2;
+      margin-top: 1px;
     }
 
-    /* Modal */
+    /* Pie */
+    .footer-info {
+      text-align: center;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* Modales */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -356,45 +471,43 @@
     .modal-backdrop.open { display: flex; }
 
     .modal {
-      background: #fff;
+      background: #ffffff;
       border-radius: 14px;
       width: 100%;
-      max-width: 450px;
-      padding: 22px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      max-width: 440px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      border-top: 4px solid var(--amber);
     }
 
     .modal h2 {
-      font-size: 1.15rem;
-      color: var(--on-navy);
+      font-size: 1.08rem;
+      color: var(--dark-bg);
       margin-bottom: 14px;
     }
 
-    .form-group {
-      margin-bottom: 13px;
-    }
-
+    .form-group { margin-bottom: 11px; }
     .form-group label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.79rem;
       font-weight: 700;
-      margin-bottom: 5px;
-      color: var(--on-text);
+      margin-bottom: 4px;
+      color: #334155;
     }
 
     .form-group input, .form-group select {
       width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--on-border);
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-family: inherit;
     }
 
     .form-group input:focus, .form-group select:focus {
       outline: none;
-      border-color: var(--on-blue);
-      box-shadow: 0 0 0 3px rgba(21, 70, 160, 0.12);
+      border-color: var(--amber);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
     }
 
     .form-row {
@@ -407,85 +520,102 @@
       display: flex;
       justify-content: flex-end;
       gap: 8px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     .btn-danger {
-      background: var(--on-danger);
-      color: #fff;
-      border-color: var(--on-danger);
+      background: var(--danger);
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .btn-danger:hover { background: #b91c1c; }
 
     .detail-box {
       background: #f8fafc;
-      border: 1px solid var(--on-border);
-      border-radius: 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
       padding: 12px;
-      font-size: 0.86rem;
-      line-height: 1.55;
-    }
-
-    .footer-note {
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--on-muted);
-      margin-top: 14px;
+      font-size: 0.84rem;
+      line-height: 1.6;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Cabecera -->
+    <!-- Cabecera Oscura + Dorado + Logo ON a la derecha -->
     <header class="header">
       <div class="header-left">
-        <h1>Sala de Reuniones Principal</h1>
-        <p>Horario de atención: 08:00 a 18:00 hrs &bull; Reserva semanal de oficina</p>
+        <div class="room-icon">📅</div>
+        <div class="title-area">
+          <div class="top-tags">
+            <span class="tag-empresa">ON EMPRESAS</span>
+            <span class="tag-live" id="liveStatusText">Sala Disponible Ahora</span>
+          </div>
+          <h1>Reserva de Sala de Reuniones</h1>
+          <div class="subtitle" id="weekRangeSubtitle">Cargando semana...</div>
+        </div>
       </div>
-      <div class="brand-logo" title="ON Empresas">
-        <div class="brand-circle">ON</div>
-        <div class="brand-text">
-          <span>ON EMPRESAS</span>
-          <span>Gestión de Salas</span>
+
+      <div class="header-right">
+        <button class="btn-amber" id="btnNewBooking">+ Nueva Reserva</button>
+        <div class="brand-on" title="ON Empresas">
+          <div class="brand-on-circle">ON</div>
+          <div class="brand-on-label">
+            <strong>ON EMPRESAS</strong>
+            <span>Sala Principal</span>
+          </div>
         </div>
       </div>
     </header>
 
-    <div class="toolbar">
-      <div class="week-nav">
-        <button class="btn" id="btnPrevWeek">◀ Anterior</button>
-        <button class="btn" id="btnCurrentWeek">Hoy</button>
-        <button class="btn" id="btnNextWeek">Siguiente ▶</button>
-        <span class="week-label" id="weekRangeLabel">Cargando semana...</span>
-        <span class="badge-status badge-current" id="weekStatusBadge">Semana Actual</span>
+    <!-- Barra Secundaria Compacta -->
+    <div class="subbar">
+      <div class="nav-controls">
+        <button class="btn-nav" id="btnPrevWeek">◀ Anterior</button>
+        <button class="btn-nav" id="btnCurrentWeek">Hoy</button>
+        <button class="btn-nav" id="btnNextWeek">Siguiente ▶</button>
+        <span class="pill pill-current" id="weekStatusBadge">Semana Actual</span>
+        <span class="pill pill-free" id="freeSlotsCount">Libres hoy: -</span>
+        <span class="pill pill-busy" id="busySlotsCount">Ocupados hoy: -</span>
       </div>
-      <div>
-        <button class="btn btn-primary" id="btnNewBooking">+ Nueva Reserva</button>
+
+      <div class="legend">
+        <span class="legend-item"><span class="dot" style="background:#fff;border:1px solid #cbd5e1;"></span> Disponible</span>
+        <span class="legend-item"><span class="dot" style="background:#dbeafe;border:1px solid #2563eb;"></span> Reservado</span>
+        <span class="legend-item"><span class="dot" style="background:#fef3c7;border:1px solid #f59e0b;"></span> Break</span>
       </div>
     </div>
 
-    <!-- Grilla -->
-    <div class="table-wrapper">
+    <!-- Grilla Compacta -->
+    <div class="table-card">
       <table>
         <thead>
           <tr id="tableHeaderRow">
-            <th>Horario</th>
+            <th>HORARIO</th>
           </tr>
         </thead>
         <tbody id="scheduleBody"></tbody>
       </table>
     </div>
 
-    <p class="footer-note" id="syncStatus">Conectando con la base de datos...</p>
+    <p class="footer-info" id="syncStatus">
+      Haz clic en cualquier bloque libre para reservar &bull; Horario: 08:00 a 18:00 hrs (24h) &bull; Conectado en tiempo real
+    </p>
   </div>
 
+  <!-- Modal Nueva Reserva -->
   <div class="modal-backdrop" id="createModal">
     <div class="modal">
-      <h2>Reservar Sala de Reuniones</h2>
+      <h2>Nueva Reserva de Sala</h2>
       <form id="bookingForm">
         <div class="form-group">
-          <label for="inputFecha">Día de la semana</label>
+          <label for="inputFecha">Día</label>
           <select id="inputFecha" required></select>
         </div>
         <div class="form-row">
@@ -494,7 +624,7 @@
             <select id="inputHoraInicio" required></select>
           </div>
           <div class="form-group">
-            <label for="inputDuracion">Duración (Bloques)</label>
+            <label for="inputDuracion">Duración</label>
             <select id="inputDuracion" required>
               <option value="1">1 hora</option>
               <option value="2">2 horas</option>
@@ -504,7 +634,7 @@
           </div>
         </div>
         <div class="form-group">
-          <label for="inputLider">Líder (Responsable) *</label>
+          <label for="inputLider">Líder *</label>
           <input type="text" id="inputLider" placeholder="Ej. Orlando Jeri / José Tasayco" required maxlength="80" />
         </div>
         <div class="form-group">
@@ -513,30 +643,31 @@
         </div>
         <div class="form-group">
           <label for="inputMotivo">Motivo (Opcional)</label>
-          <input type="text" id="inputMotivo" placeholder="Ej. Revisión semanal de proyectos" maxlength="120" />
+          <input type="text" id="inputMotivo" placeholder="Ej. Revisión semanal de circuitos" maxlength="120" />
         </div>
         <div class="modal-actions">
-          <button type="button" class="btn" id="btnCancelCreate">Cancelar</button>
-          <button type="submit" class="btn btn-primary" id="btnSaveBooking">Guardar Reserva</button>
+          <button type="button" class="btn-nav" id="btnCancelCreate">Cancelar</button>
+          <button type="submit" class="btn-amber" id="btnSaveBooking">Guardar Reserva</button>
         </div>
       </form>
     </div>
   </div>
 
+  <!-- Modal Detalle / Eliminar -->
   <div class="modal-backdrop" id="detailModal">
     <div class="modal">
-      <h2>Detalle de Reserva</h2>
+      <h2>Detalle de la Reserva</h2>
       <div class="detail-box" id="detailContent"></div>
       <div class="modal-actions">
-        <button type="button" class="btn" id="btnCloseDetail">Cerrar</button>
-        <button type="button" class="btn btn-danger" id="btnDeleteBooking">Eliminar Reserva</button>
+        <button type="button" class="btn-nav" id="btnCloseDetail">Cerrar</button>
+        <button type="button" class="btn-danger" id="btnDeleteBooking">Eliminar Reserva</button>
       </div>
     </div>
   </div>
 
   <script>
     // =========================================================
-    // Aqui va la base de tados
+    // Credenciales conectadas a Supabase
     // =========================================================
     const SUPABASE_URL = "https://qhewjnnexzzmjlsldcyn.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_hzdPilzUhylR5cQ4CUja3g_29IUBApz";
@@ -546,34 +677,26 @@
 
     const HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
     const DAY_NAMES = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"];
-    const MONTHS_SHORT = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
-    let weekOffset = 0; 
+    let weekOffset = 0; // 0 = actual, 1 = siguiente, < 0 = historial
     let currentBookings = [];
     let selectedBookingId = null;
 
     function getMondayOfWeek(offset = 0) {
       const now = new Date();
-      const day = now.getDay(); // 0 = Dom, 1 = Lun ... 6 = Sab
+      const day = now.getDay();
       const diffToMonday = day === 0 ? -6 : 1 - day;
       const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMonday + (offset * 7));
       monday.setHours(0, 0, 0, 0);
       return monday;
     }
 
-    function formatISODate(dateObj) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
-      const d = String(dateObj.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
+    function formatISODate(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
-    function formatShortDate(dateObj) {
-      return `${dateObj.getDate()} ${MONTHS_SHORT[dateObj.getMonth()]}`;
-    }
-
-    function formatHour(h) {
-      return `${String(h).padStart(2, "0")}:00`;
+    function formatSlashDate(d) {
+      return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`; }  function formatHour(h) { return `${String(h).padStart(2, "0")}:00`;
     }
 
     function isEditableWeek() {
@@ -589,63 +712,84 @@
           name: DAY_NAMES[i],
           dateObj: d,
           iso: formatISODate(d),
-          display: formatShortDate(d)
+          slash: formatSlashDate(d)
         };
       });
     }
 
     async function loadBookings() {
       const days = getWeekDates();
-      const startIso = days[0].iso;
-      const endIso = days[4].iso;
-
-      document.getElementById("syncStatus").textContent = "Actualizando horarios...";
-
       const { data, error } = await db
         .from("reservas_sala")
         .select("*")
-        .gte("fecha", startIso)
-        .lte("fecha", endIso);
+        .gte("fecha", days[0].iso)
+        .lte("fecha", days[4].iso);
 
       if (error) {
         console.error(error);
-        document.getElementById("syncStatus").textContent = "Error al conectar con Supabase. Revisa URL y Key.";
+        document.getElementById("syncStatus").textContent = "⚠️ Error conectando con Supabase. Verifica tu Publishable Key.";
         return;
       }
 
       currentBookings = data || [];
       renderCalendar();
-      document.getElementById("syncStatus").textContent = "Sincronizado en tiempo real con Supabase";
     }
 
     function renderCalendar() {
       const days = getWeekDates();
-      const todayIso = formatISODate(new Date());
+      const now = new Date();
+      const todayIso = formatISODate(now);
+      const currentHour = now.getHours();
       const editable = isEditableWeek();
 
-      document.getElementById("weekRangeLabel").textContent =
-        `Semana del ${days[0].display} al ${days[4].display} (${days[0].dateObj.getFullYear()})`;
+      document.getElementById("weekRangeSubtitle").textContent =
+        `Semana del ${days[0].slash} al${days[4].slash}`;
 
       const badge = document.getElementById("weekStatusBadge");
       if (weekOffset === 0) {
         badge.textContent = "Semana Actual";
-        badge.className = "badge-status badge-current";
+        badge.className = "pill pill-current";
       } else if (weekOffset === 1) {
         badge.textContent = "Semana Siguiente";
-        badge.className = "badge-status badge-next";
+        badge.className = "pill pill-next";
       } else {
         badge.textContent = "Historial (Solo Lectura)";
-        badge.className = "badge-status badge-readonly";
+        badge.className = "pill pill-readonly";
+      }
+
+      const todayBookings = currentBookings.filter(b => b.fecha === todayIso);
+      const totalReservables = 9;
+      const ocupadosHoy = todayBookings.length;
+      const libresHoy = Math.max(0, totalReservables - ocupadosHoy);
+      document.getElementById("freeSlotsCount").textContent = `● Libres hoy: ${libresHoy} bloques`;
+      document.getElementById("busySlotsCount").textContent = `● Ocupados hoy: ${ocupadosHoy} bloques`;
+
+      const busyNow = todayBookings.find(b => b.hora_inicio === currentHour);
+      const liveEl = document.getElementById("liveStatusText");
+      if (currentHour === 13) {
+        liveEl.textContent = "Horario de Break (13:00 - 14:00)";
+        liveEl.style.color = "#fbbf24";
+      } else if (busyNow) {
+        liveEl.textContent = `Ocupada ahora (${busyNow.lider})`;
+        liveEl.style.color = "#f87171";
+      } else if (currentHour >= 8 && currentHour < 18) {
+        liveEl.textContent = "Sala Disponible Ahora";
+        liveEl.style.color = "#34d399";
+      } else {
+        liveEl.textContent = "Fuera de horario (08:00 - 18:00)";
+        liveEl.style.color = "#94a3b8";
       }
 
       document.getElementById("btnNextWeek").disabled = weekOffset >= 1;
       document.getElementById("btnNewBooking").style.display = editable ? "inline-flex" : "none";
 
       const headerRow = document.getElementById("tableHeaderRow");
-      headerRow.innerHTML = `<th>Horario</th>` + days.map(d => `
-        <th class="${d.iso === todayIso ? 'is-today' : ''}">
-          <span class="day-name">${d.name}</span>
-          <span class="day-date">${d.display}</span>
+      headerRow.innerHTML = `<th>HORARIO</th>` + days.map(d => `
+        <th>
+          <div class="th-day-row">
+            <span>${d.name}</span>${d.iso === todayIso ? `<span class="badge-hoy">HOY</span>` : ""}
+          </div>
+          <span class="th-date">${d.slash}</span>
         </th>
       `).join("");
 
@@ -654,18 +798,22 @@
 
       HOURS.forEach(hour => {
         const tr = document.createElement("tr");
+        const isCurrentHour = (weekOffset === 0 && hour === currentHour);
+
+        let rowHtml = `
+          <td class="time-cell ${isCurrentHour ? 'now-hour' : ''}">
+            ${formatHour(hour)} - ${formatHour(hour + 1)}${isCurrentHour ? `<span class="now-tag">EN CURSO</span>` : ""}
+          </td>
+        `;
 
         if (hour === 13) {
-          tr.className = "break-row";
-          tr.innerHTML = `
-            <td class="time-cell">13:00 - 14:00</td>
-            <td colspan="5">BREAK</td>
-          `;
+          days.forEach(() => {
+            rowHtml += `<td><div class="break-cell">☕ BREAK</div></td>`;
+          });
+          tr.innerHTML = rowHtml;
           tbody.appendChild(tr);
           return;
         }
-
-        let rowHtml = `<td class="time-cell">${formatHour(hour)} - ${formatHour(hour + 1)}</td>`;
 
         days.forEach(day => {
           const booking = currentBookings.find(b => b.fecha === day.iso && b.hora_inicio === hour);
@@ -674,15 +822,14 @@
             rowHtml += `
               <td>
                 <div class="booking-card" onclick="openDetailModal('${booking.id}')">
-                  <div class="booking-lider" title="Líder: ${escapeHtml(booking.lider)}">👤 ${escapeHtml(booking.lider)}</div>
-                  <div class="booking-integrantes" title="Integrantes: ${escapeHtml(booking.integrantes)}">👥 ${escapeHtml(booking.integrantes)}</div>
-                  ${booking.motivo ? `<div class="booking-motivo" title="${escapeHtml(booking.motivo)}">📌 ${escapeHtml(booking.motivo)}</div>` : ""}
+                  <div class="b-lider" title="Líder: ${escapeHtml(booking.lider)}">👤 ${escapeHtml(booking.lider)}</div>
+                  <div class="b-integ" title="Integrantes: ${escapeHtml(booking.integrantes)}">👥 ${escapeHtml(booking.integrantes)}</div>
                 </div>
               </td>
             `;
           } else if (editable) {
             rowHtml += `
-              <td class="slot-free" onclick="openCreateModal('${day.iso}', ${hour})">
+              <td class="slot-free" onclick="openCreateModal('${day.iso}',${hour})">
                 + Reservar
               </td>
             `;
@@ -700,14 +847,12 @@
       if (!isEditableWeek()) return;
 
       const days = getWeekDates();
-      const selectFecha = document.getElementById("inputFecha");
-      selectFecha.innerHTML = days.map(d =>
-        `<option value="${d.iso}" ${d.iso === defaultIso ? "selected" : ""}>${d.name} ${d.display}</option>`
+      document.getElementById("inputFecha").innerHTML = days.map(d =>
+        `<option value="${d.iso}" ${d.iso === defaultIso ? "selected" : ""}>${d.name} (${d.slash})</option>`
       ).join("");
 
-      const selectHora = document.getElementById("inputHoraInicio");
-      selectHora.innerHTML = HOURS.filter(h => h !== 13).map(h =>
-        `<option value="${h}" ${h === defaultHour ? "selected" : ""}>${formatHour(h)} - ${formatHour(h + 1)}</option>`
+      document.getElementById("inputHoraInicio").innerHTML = HOURS.filter(h => h !== 13).map(h =>
+        `<option value="${h}" ${h === defaultHour ? "selected" : ""}>${formatHour(h)} -${formatHour(h + 1)}</option>`
       ).join("");
 
       document.getElementById("inputDuracion").value = "1";
@@ -726,7 +871,7 @@
 
       document.getElementById("detailContent").innerHTML = `
         <p><strong>Fecha:</strong> ${booking.fecha}</p>
-        <p><strong>Horario:</strong> ${formatHour(booking.hora_inicio)} - ${formatHour(booking.hora_inicio + 1)}</p>
+        <p><strong>Horario:</strong> ${formatHour(booking.hora_inicio)} -${formatHour(booking.hora_inicio + 1)}</p>
         <p><strong>Líder:</strong> ${escapeHtml(booking.lider)}</p>
         <p><strong>Integrante(s):</strong> ${escapeHtml(booking.integrantes)}</p>
         <p><strong>Motivo:</strong> ${booking.motivo ? escapeHtml(booking.motivo) : "<em>Sin motivo especificado</em>"}</p>
@@ -755,80 +900,8 @@
           return;
         }
         if (h > 17) {
-          alert("La reserva excede el horario de cierre de sala (18:00 hrs).");
+          alert("La reserva excede el horario de cierre (18:00 hrs).");
           return;
         }
-        const ocupado = currentBookings.some(b => b.fecha === fecha && b.hora_inicio === h);
-        if (ocupado) {
-          alert(`El bloque de ${formatHour(h)} a ${formatHour(h + 1)} ya se encuentra ocupado.`);
-          return;
-        }
-        horasAReservar.push(h);
-      }
-
-      const btnSave = document.getElementById("btnSaveBooking");
-      btnSave.disabled = true;
-      btnSave.textContent = "Guardando...";
-
-      const rows = horasAReservar.map(h => ({
-        fecha,
-        hora_inicio: h,
-        lider,
-        integrantes,
-        motivo
-      }));
-
-      const { error } = await db.from("reservas_sala").insert(rows);
-
-      btnSave.disabled = false;
-      btnSave.textContent = "Guardar Reserva";
-
-      if (error) {
-        alert("No se pudo guardar la reserva (es posible que alguien más haya tomado ese horario justo ahora).");
-        console.error(error);
-      } else {
-        document.getElementById("createModal").classList.remove("open");
-      }
-      await loadBookings();
-    });
-
-    document.getElementById("btnDeleteBooking").addEventListener("click", async () => {
-      if (!selectedBookingId || !isEditableWeek()) return;
-      if (!confirm("¿Seguro que deseas eliminar este bloque de reserva?")) return;
-
-      const { error } = await db.from("reservas_sala").delete().eq("id", selectedBookingId);
-      if (error) {
-        alert("No se pudo eliminar la reserva.");
-        console.error(error);
-      } else {
-        document.getElementById("detailModal").classList.remove("open");
-        selectedBookingId = null;
-        await loadBookings();
-      }
-    });
-
-    document.getElementById("btnPrevWeek").addEventListener("click", () => { weekOffset--; loadBookings(); });
-    document.getElementById("btnCurrentWeek").addEventListener("click", () => { weekOffset = 0; loadBookings(); });
-    document.getElementById("btnNextWeek").addEventListener("click", () => { if (weekOffset < 1) { weekOffset++; loadBookings(); } });
-    document.getElementById("btnNewBooking").addEventListener("click", () => openCreateModal());
-    document.getElementById("btnCancelCreate").addEventListener("click", () => document.getElementById("createModal").classList.remove("open"));
-    document.getElementById("btnCloseDetail").addEventListener("click", () => document.getElementById("detailModal").classList.remove("open"));
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    db.channel("cambios-sala")
-      .on("postgres_changes", { event: "*", schema: "public", table: "reservas_sala" }, () => {
-        loadBookings();
-      })
-      .subscribe();
-
-    loadBookings();
-  </script>
-</body>
-</html>
+        if (currentBookings.some(b => b.fecha === fecha && b.hora_inicio === h)) {
+          alert(`El bloque
