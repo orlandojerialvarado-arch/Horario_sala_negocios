@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Reserva de Sala de Reuniones | ON Empresas</title>
-  <!-- Logo en pestaña del navegador -->
   <link rel="icon" type="image/png" href="logo_on_fondonegro.png" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -84,18 +83,8 @@
       margin-bottom: 3px;
     }
 
-    .tag-empresa {
-      background: var(--amber);
-      color: #0f172a;
-      font-weight: 800;
-      font-size: 0.68rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      letter-spacing: 0.04em;
-    }
-
     .tag-live {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 600;
       color: #34d399;
       display: inline-flex;
@@ -151,6 +140,7 @@
     .btn-amber:hover:not(:disabled) { background: var(--amber-hover); }
     .btn-amber:disabled { opacity: 0.6; cursor: not-allowed; }
 
+    /* Logo ON Empresas Oficial en Esquina Superior Derecha */
     .brand-on-official {
       display: flex;
       align-items: center;
@@ -403,7 +393,7 @@
 
     .b-lider {
       font-weight: 700;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       color: #0f172a;
       white-space: nowrap;
       overflow: hidden;
@@ -411,14 +401,14 @@
       line-height: 1.2;
     }
 
-    .b-integ {
-      font-size: 0.68rem;
+    .b-motivo {
+      font-size: 0.67rem;
       color: #475569;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       line-height: 1.2;
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     /* Pie */
@@ -522,12 +512,12 @@
 </head>
 <body>
   <div class="container">
+    <!-- Cabecera Oscura + Dorado + Logo ON Empresas Oficial a la derecha -->
     <header class="header">
       <div class="header-left">
         <div class="room-icon">📅</div>
         <div class="title-area">
           <div class="top-tags">
-            <span class="tag-empresa">ON EMPRESAS</span>
             <span class="tag-live" id="liveStatusText">Sala Disponible Ahora</span>
           </div>
           <h1>Reserva de Sala de Reuniones</h1>
@@ -638,10 +628,6 @@
           </select>
         </div>
         <div class="form-group">
-          <label for="inputIntegrantes">Integrante(s) *</label>
-          <input type="text" id="inputIntegrantes" placeholder="Ej. Diana Huayta, Franklin Diaz" required maxlength="160" />
-        </div>
-        <div class="form-group">
           <label for="inputMotivo">Motivo (Opcional)</label>
           <input type="text" id="inputMotivo" placeholder="Ej. Revisión semanal de circuitos" maxlength="120" />
         </div>
@@ -666,12 +652,8 @@
   </div>
 
   <script>
-    // =========================================================
-    // Credenciales de la base de datestic
-    // =========================================================
     const SUPABASE_URL = "https://qhewjnnexzzmjlsldcyn.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_hzdPilzUhylR5cQ4CUja3g_29IUBApz";
-    // =========================================================
 
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -680,7 +662,7 @@
     const MIN_WEEK_OFFSET = -2; // Máximo 2 semanas atrás
     const MAX_WEEK_OFFSET = 2;  // Máximo 2 semanas adelante
 
-    let weekOffset = 0; // 0 = actual, 1..2 = próximas, -2..-1 = historial
+    let weekOffset = 0;
     let currentBookings = [];
     let selectedBookingId = null;
 
@@ -831,11 +813,14 @@
           const booking = currentBookings.find(b => b.fecha === day.iso && b.hora_inicio === hour);
 
           if (booking) {
+            const motivoHtml = booking.motivo
+              ? `<div class="b-motivo" title="Motivo: ${escapeHtml(booking.motivo)}">📝 ${escapeHtml(booking.motivo)}</div>`
+              : "";
             rowHtml += `
               <td>
                 <div class="booking-card" onclick="openDetailModal('${booking.id}')">
                   <div class="b-lider" title="Líder: ${escapeHtml(booking.lider)}">👤 ${escapeHtml(booking.lider)}</div>
-                  <div class="b-integ" title="Integrantes: ${escapeHtml(booking.integrantes)}">👥 ${escapeHtml(booking.integrantes)}</div>
+                  ${motivoHtml}
                 </div>
               </td>
             `;
@@ -869,7 +854,6 @@
 
       document.getElementById("inputDuracion").value = "1";
       document.getElementById("inputLider").value = "";
-      document.getElementById("inputIntegrantes").value = "";
       document.getElementById("inputMotivo").value = "";
       document.getElementById("createModal").classList.add("open");
     }
@@ -885,7 +869,6 @@
         <p><strong>Fecha:</strong> ${booking.fecha}</p>
         <p><strong>Horario:</strong> ${formatHour(booking.hora_inicio)} - ${formatHour(booking.hora_inicio + 1)}</p>
         <p><strong>Líder:</strong> ${escapeHtml(booking.lider)}</p>
-        <p><strong>Integrante(s):</strong> ${escapeHtml(booking.integrantes)}</p>
         <p><strong>Motivo:</strong> ${booking.motivo ? escapeHtml(booking.motivo) : "<em>Sin motivo especificado</em>"}</p>
       `;
 
@@ -901,7 +884,6 @@
       const horaInicio = parseInt(document.getElementById("inputHoraInicio").value, 10);
       const duracion = parseInt(document.getElementById("inputDuracion").value, 10);
       const lider = document.getElementById("inputLider").value.trim();
-      const integrantes = document.getElementById("inputIntegrantes").value.trim();
       const motivo = document.getElementById("inputMotivo").value.trim() || null;
 
       if (!lider) {
@@ -931,7 +913,13 @@
       btnSave.disabled = true;
       btnSave.textContent = "Guardando...";
 
-      const rows = horasAReservar.map(h => ({ fecha, hora_inicio: h, lider, integrantes, motivo }));
+      const rows = horasAReservar.map(h => ({
+        fecha,
+        hora_inicio: h,
+        lider,
+        integrantes: "-",
+        motivo
+      }));
       const { error } = await db.from("reservas_sala").insert(rows);
 
       btnSave.disabled = false;
