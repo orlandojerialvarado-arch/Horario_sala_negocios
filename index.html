@@ -662,6 +662,23 @@
     const MIN_WEEK_OFFSET = -2; // Máximo 2 semanas atrás
     const MAX_WEEK_OFFSET = 2;  // Máximo 2 semanas adelante
 
+    const LIDER_A_AREA = {
+      "Julio Polo": "GERENCIA",
+      "Karen Mayta": "EMPRESAS",
+      "Alex Arevalo": "EMPRESAS",
+      "Ulises Galindo": "EMPRESAS",
+      "Karin Mendoza": "CORPORACIONES",
+      "Fernando Ramos": "CORPORACIONES",
+      "Pamela Ramirez": "ESTADO",
+      "Brayan Aguirre": "ESTADO",
+      "Roxana Tarazona": "CLOUD & DC",
+      "Melissa Carpio": "CLOUD & DC",
+      "Jessica Ledesma": "CALIDAD",
+      "Slin Briceño": "CALIDAD",
+      "Jose Melendez": "ESPECIALISTAS",
+      "Alvaro Peralta": "ESPECIALISTAS"
+    };
+
     let weekOffset = 0;
     let currentBookings = [];
     let selectedBookingId = null;
@@ -761,7 +778,8 @@
         liveEl.textContent = "Horario de Break (13:00 - 14:00)";
         liveEl.style.color = "#fbbf24";
       } else if (busyNow) {
-        liveEl.textContent = `Ocupada ahora (${busyNow.lider})`;
+        const dominioActual = LIDER_A_AREA[busyNow.lider] || busyNow.lider;
+        liveEl.textContent = `Ocupada ahora (${dominioActual})`;
         liveEl.style.color = "#f87171";
       } else if (currentHour >= 8 && currentHour < 18) {
         liveEl.textContent = "Sala Disponible Ahora";
@@ -813,13 +831,14 @@
           const booking = currentBookings.find(b => b.fecha === day.iso && b.hora_inicio === hour);
 
           if (booking) {
+            const dominio = LIDER_A_AREA[booking.lider] || booking.lider;
             const motivoHtml = booking.motivo
               ? `<div class="b-motivo" title="Motivo: ${escapeHtml(booking.motivo)}">📝 ${escapeHtml(booking.motivo)}</div>`
               : "";
             rowHtml += `
               <td>
                 <div class="booking-card" onclick="openDetailModal('${booking.id}')">
-                  <div class="b-lider" title="Líder: ${escapeHtml(booking.lider)}">👤 ${escapeHtml(booking.lider)}</div>
+                  <div class="b-lider" title="Área: ${escapeHtml(dominio)} | Líder: ${escapeHtml(booking.lider)}">🏢 ${escapeHtml(dominio)}</div>
                   ${motivoHtml}
                 </div>
               </td>
