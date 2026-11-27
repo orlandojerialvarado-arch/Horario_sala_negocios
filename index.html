@@ -151,7 +151,6 @@
     .btn-amber:hover:not(:disabled) { background: var(--amber-hover); }
     .btn-amber:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    /* Logo ON Empresas Oficial en Esquina Superior Derecha */
     .brand-on-official {
       display: flex;
       align-items: center;
@@ -523,7 +522,6 @@
 </head>
 <body>
   <div class="container">
-    <!-- Cabecera Oscura + Dorado + Logo ON Empresas Oficial a la derecha -->
     <header class="header">
       <div class="header-left">
         <div class="room-icon">📅</div>
@@ -669,7 +667,7 @@
 
   <script>
     // =========================================================
-    // Credenciales conectadas a Supabase
+    // Credenciales de la base de datestic
     // =========================================================
     const SUPABASE_URL = "https://qhewjnnexzzmjlsldcyn.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_hzdPilzUhylR5cQ4CUja3g_29IUBApz";
@@ -758,10 +756,10 @@
         badge.textContent = "Semana Actual";
         badge.className = "pill pill-current";
       } else if (weekOffset === 1) {
-        badge.textContent = "Próxima Semana (+1)";
+        badge.textContent = "Próxima Semana";
         badge.className = "pill pill-next";
       } else if (weekOffset === 2) {
-        badge.textContent = "En 2 Semanas (+2)";
+        badge.textContent = "En 2 Semanas";
         badge.className = "pill pill-next";
       } else {
         badge.textContent = `Historial (${weekOffset} sem.) - Solo Lectura`;
@@ -791,7 +789,6 @@
         liveEl.style.color = "#94a3b8";
       }
 
-      // Límites de navegación: -2 atrás y +2 adelante
       document.getElementById("btnPrevWeek").disabled = weekOffset <= MIN_WEEK_OFFSET;
       document.getElementById("btnNextWeek").disabled = weekOffset >= MAX_WEEK_OFFSET;
       document.getElementById("btnNewBooking").style.display = editable ? "inline-flex" : "none";
